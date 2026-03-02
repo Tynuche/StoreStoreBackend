@@ -1,0 +1,370 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moyo Sports Store</title>
+    <link href="/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sea-900: #020f1f;
+            --sea-800: #041628;
+            --sea-700: #062040;
+            --sea-600: #0a3566;
+            --sea-500: #0d4a8f;
+            --sea-400: #1565c0;
+            --sea-300: #1e88e5;
+            --sea-200: #42a5f5;
+            --sea-100: #bbdefb;
+            --sea-50: #e3f2fd;
+            --accent: #00c9ff;
+            --accent2: #0ff0c4;
+            --glass: rgba(255,255,255,0.04);
+            --glass-border: rgba(255,255,255,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--sea-900);
+            color: #e8f4fd;
+            min-height: 100vh;
+            /* Subtle animated gradient mesh background */
+            background-image: radial-gradient(ellipse 80% 60% at 20% -10%, rgba(21,101,192,0.25) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 110%, rgba(0,201,255,0.12) 0%, transparent 55%), radial-gradient(ellipse 50% 40% at 50% 50%, rgba(4,22,40,0.9) 0%, transparent 100%);
+        }
+
+        /* ─── NAVBAR ─── */
+        .navbar {
+            background: rgba(2, 15, 31, 0.85) !important;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0.6rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.04em;
+            color: #fff !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+            .navbar-brand::before {
+                content: '';
+                display: inline-block;
+                width: 8px;
+                height: 28px;
+                background: linear-gradient(180deg, var(--accent), var(--sea-300));
+                border-radius: 4px;
+            }
+
+        .nav-link {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.88rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.65) !important;
+            padding: 0.5rem 0.9rem !important;
+            border-radius: 6px;
+            transition: color 0.2s, background 0.2s;
+            position: relative;
+        }
+
+            .nav-link:hover,
+            .nav-link.active {
+                color: #fff !important;
+                background: var(--glass);
+            }
+
+                .nav-link.active::after {
+                    content: '';
+                    position: absolute;
+                    bottom: -1px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 20px;
+                    height: 2px;
+                    background: var(--accent);
+                    border-radius: 2px;
+                }
+
+        /* ─── CART BADGE ─── */
+        .cart-btn {
+            position: relative;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: #fff !important;
+            border-radius: 10px;
+            padding: 0.45rem 1rem !important;
+            font-size: 0.88rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+            .cart-btn:hover {
+                background: rgba(0,201,255,0.12);
+                border-color: var(--accent);
+                box-shadow: 0 0 16px rgba(0,201,255,0.2);
+                color: #fff !important;
+            }
+
+        .cart-badge {
+            background: linear-gradient(135deg, var(--accent), var(--sea-300));
+            color: var(--sea-900);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.7rem;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        /* ─── ADMIN BADGE ─── */
+        .admin-link {
+            background: linear-gradient(135deg, rgba(0,201,255,0.15), rgba(21,101,192,0.2));
+            border: 1px solid rgba(0,201,255,0.3);
+            color: var(--accent) !important;
+            border-radius: 8px;
+            padding: 0.4rem 0.9rem !important;
+        }
+
+            .admin-link:hover {
+                background: rgba(0,201,255,0.2);
+                color: #fff !important;
+                box-shadow: 0 0 12px rgba(0,201,255,0.2);
+            }
+
+        /* ─── DIVIDER ─── */
+        .nav-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--glass-border);
+            margin: auto 0.5rem;
+        }
+
+        /* ─── MAIN CONTAINER ─── */
+        .page-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ─── NOTIFICATION AREA ─── */
+        .notifications-wrapper {
+            margin-bottom: 1.5rem;
+        }
+
+        /* ─── TOGGLER ─── */
+        .navbar-toggler {
+            border-color: var(--glass-border) !important;
+        }
+
+        .navbar-toggler-icon {
+            filter: brightness(2);
+        }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--sea-800);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--sea-500);
+            border-radius: 3px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: var(--sea-300);
+            }
+
+        /* ─── FOOTER LINE ─── */
+        .page-footer {
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4rem;
+            padding: 1.5rem 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.25);
+            letter-spacing: 0.05em;
+        }
+
+        /* ─── OVERRIDE BOOTSTRAP CARDS / BUTTONS for child pages ─── */
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--sea-400), var(--sea-300));
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            border-radius: 10px;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 20px rgba(30,136,229,0.4);
+            }
+
+        .btn-outline-primary {
+            border-color: var(--sea-300);
+            color: var(--sea-200);
+            border-radius: 10px;
+        }
+
+            .btn-outline-primary:hover {
+                background: var(--sea-300);
+            }
+
+        /* Alerts */
+        .alert {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: #e8f4fd;
+        }
+
+        .alert-success {
+            border-color: rgba(15,240,196,0.3);
+            background: rgba(15,240,196,0.07);
+        }
+
+        .alert-danger {
+            border-color: rgba(239,83,80,0.3);
+            background: rgba(239,83,80,0.07);
+        }
+
+        .alert-warning {
+            border-color: rgba(255,183,77,0.3);
+            background: rgba(255,183,77,0.07);
+        }
+
+        .alert-info {
+            border-color: rgba(0,201,255,0.3);
+            background: rgba(0,201,255,0.07);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══════════════ NAVBAR ═══════════════ -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+
+            <!-- Brand -->
+            <a class="navbar-brand" href="/Home/Index">Moyos Sports Store</a>
+
+            <!-- Mobile toggler -->
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Collapse -->
+            <div class="collapse navbar-collapse" id="navbarMain">
+
+                <!-- Left nav links -->
+                <ul class="navbar-nav me-auto align-items-lg-center gap-1 mt-2 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/Home/Index">
+                            <i class="bi bi-house-door me-1"></i>Home
+                            <span class="visually-hidden">(current)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/Home/Privacy">
+                            <i class="bi bi-shield-check me-1"></i>Privacy
+                        </a>
+                    </li>
+                    @if (User.IsInRole(Roles.Admin.ToString()))
+                    {
+                        <li class="nav-item">
+                            <div class="nav-divider d-none d-lg-block"></div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link admin-link" href="/AdminOperations/Dashboard">
+                                <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+                <!-- Right: cart + login -->
+                <div class="d-flex align-items-center gap-3 mt-2 mt-lg-0">
+                    <a href="/Cart/Index" class="nav-link cart-btn text-decoration-none">
+                        <i class="bi bi-bag"></i>
+                        Cart
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                    <partial name="_LoginPartial" />
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+    <div class="page-container">
+        <div class="notifications-wrapper">
+            <partial name="_Notifications" />
+        </div>
+        @RenderBody()
+    </div>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <div class="page-footer">
+        © @DateTime.Now.Year Moyosen Sports Store &nbsp;·&nbsp; All rights reserved
+    </div>
+
+</body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN"
+        crossorigin="anonymous"></script>
+<script>
+    loadCartCount();
+    async function loadCartCount() {
+        try {
+            var response = await fetch(`/Cart/GetTotalItemInCart`);
+            if (response.status === 200) {
+                var result = await response.json();
+                document.getElementById("cartCount").innerHTML = result;
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    }
+</script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</html>
